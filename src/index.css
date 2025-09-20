@@ -106,6 +106,14 @@ All colors MUST be HSL for consistency and theme switching capability.
     @apply bg-destructive text-destructive-foreground;
   }
 
+  /* Glassmorphism effect */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
   /* Mesh network visualization */
   .mesh-glow {
     background: hsl(var(--accent) / 0.1);
