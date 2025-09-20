@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TripIt SafeGuard Design System - Dark theme with Gemini-inspired gradients
+All colors MUST be HSL for consistency and theme switching capability.
+*/
+
+@layer base {
+  :root {
+    /* Core brand colors - Pure black with high contrast white */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    /* Card and surface colors */
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 2%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary brand identity */
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+
+    /* Secondary surfaces with subtle gray */
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Muted elements */
+    --muted: 0 0% 6%;
+    --muted-foreground: 0 0% 65%;
+
+    /* Accent colors for highlights */
+    --accent: 0 0% 10%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Emergency/destructive colors */
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Emergency SOS - bright red for visibility */
+    --emergency: 0 84% 50%;
+    --emergency-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 0 0% 15%;
+    --input: 0 0% 8%;
+    --ring: 0 0% 20%;
+
+    /* Success states for safety indicators */
+    --success: 120 60% 50%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning states */
+    --warning: 45 100% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    /* Removed gradient definitions for cleaner UI */
+
+    /* Shadows with color-coded meanings */
+    --shadow-subtle: 0 1px 3px hsl(0 0% 0% / 0.3);
+    --shadow-medium: 0 4px 12px hsl(0 0% 0% / 0.4);
+    --shadow-large: 0 8px 25px hsl(0 0% 0% / 0.5);
+    --shadow-emergency: 0 0 20px hsl(0 84% 50% / 0.3);
+    
+    /* Animation timing */
+    --transition-fast: 150ms ease-out;
+    --transition-normal: 250ms ease-out;
+    --transition-slow: 400ms ease-out;
+
+    /* Layout constants */
+    --radius: 0.75rem;
+    --navbar-height: 4rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Emergency SOS button styling */
+  .sos-button {
+    @apply bg-emergency text-emergency-foreground font-bold tracking-wide;
+    box-shadow: var(--shadow-emergency);
+    text-shadow: 0 1px 2px hsl(0 0% 0% / 0.5);
+  }
+
+  /* Removed gradient border effect for cleaner UI */
+
+  /* Safety status indicators */
+  .safety-green {
+    @apply bg-success text-success-foreground;
+  }
+
+  .safety-yellow {
+    @apply bg-warning text-warning-foreground;
+  }
+
+  .safety-red {
+    @apply bg-destructive text-destructive-foreground;
+  }
+
+  /* Mesh network visualization */
+  .mesh-glow {
+    background: hsl(var(--accent) / 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid hsl(var(--border));
+  }
+
+  /* Smooth animations */
+  .animate-fade-in {
+    animation: fadeIn var(--transition-normal) ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp var(--transition-normal) ease-out;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulseSubtle 2s ease-in-out infinite;
+  }
+}
+
+@layer components {
+  /* Navigation components */
+  .nav-item {
+    @apply flex items-center gap-2 px-3 py-2 rounded-md transition-colors;
+    @apply hover:bg-accent hover:text-accent-foreground;
+    @apply focus:bg-accent focus:text-accent-foreground focus:outline-none;
+  }
+
+  .nav-item.active {
+    @apply bg-primary text-primary-foreground font-medium;
+  }
+
+  /* Mobile responsive helpers */
+  @media (max-width: 640px) {
+    .container {
+      @apply px-4;
+    }
+    
+    .dashboard-card {
+      @apply p-4;
+    }
+    
+    .grid {
+      @apply gap-4;
+    }
+  }
+
+  /* Dashboard cards */
+  .dashboard-card {
+    @apply bg-card border border-border rounded-lg p-6;
+    @apply hover:border-accent transition-colors duration-200;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  /* Status badges */
+  .status-badge {
+    @apply inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
