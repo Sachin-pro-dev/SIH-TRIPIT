@@ -2,14 +2,17 @@ import { useAccount, useConnect } from "wagmi";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
-import { Shield, CheckCircle, Globe, Wallet } from "lucide-react";
-import { useEffect } from "react";
+import { Shield, CheckCircle, Globe, Wallet, Mail, Lock } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function Login() {
   const navigate = useNavigate();
   const { isConnected } = useAccount();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   useEffect(() => {
     if (isConnected) {
@@ -20,6 +23,11 @@ export default function Login() {
   const handleGoogleLogin = () => {
     // Placeholder for Google login implementation
     console.log("Google login clicked");
+  };
+
+  const handleEmailLogin = () => {
+    // Placeholder for email login implementation
+    console.log("Email login clicked", { email, password });
   };
 
   return (
@@ -44,54 +52,78 @@ export default function Login() {
         </div>
 
         {/* Main login card */}
-        <div className="glass-card animate-slide-up border-border/50 backdrop-blur-xl bg-card/50 p-8 rounded-2xl">
+        <div className="glass-card animate-slide-up border-white/20 backdrop-blur-xl bg-white/5 p-8 rounded-2xl shadow-2xl">
           <div className="text-center mb-8">
-            <h2 className="text-2xl font-semibold mb-2">Welcome Back</h2>
-            <p className="text-muted-foreground">
-              Choose your preferred sign-in method
+            <h2 className="text-2xl font-semibold mb-2 text-white">Welcome Back</h2>
+            <p className="text-white/70">
+              Sign in to your account
             </p>
           </div>
 
           <div className="space-y-6">
-            {/* Security notice */}
-            <div className="glass-card bg-success/5 border-success/20 p-4 rounded-xl">
-              <div className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
-                <p className="text-sm text-foreground/90">
-                  Your data is encrypted and stored securely. We never store private keys or personal information.
-                </p>
+            {/* Email/Password Form */}
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-white/90 text-sm font-medium">
+                  Email (optional)
+                </Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-white/50" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="pl-10 h-12 glass-card border-white/20 bg-white/10 text-white placeholder:text-white/50 focus:border-white/40 focus:bg-white/15"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="password" className="text-white/90 text-sm font-medium">
+                  Password (optional)
+                </Label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-white/50" />
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="pl-10 h-12 glass-card border-white/20 bg-white/10 text-white placeholder:text-white/50 focus:border-white/40 focus:bg-white/15"
+                  />
+                </div>
+              </div>
+
+              <Button 
+                onClick={handleEmailLogin}
+                className="w-full h-12 bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-white/30 transition-all duration-300"
+                variant="outline"
+              >
+                Sign In
+              </Button>
+            </div>
+
+            {/* Divider */}
+            <div className="relative my-6">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-white/20"></div>
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-black/50 px-3 text-white/70">Or continue with</span>
               </div>
             </div>
 
-            {/* Login options */}
+            {/* Social Login Options */}
             <div className="space-y-4">
-              {/* Wallet connection */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                  <Wallet className="h-4 w-4" />
-                  <span>Web3 Authentication</span>
-                </div>
-                <div className="flex justify-center">
-                  <ConnectButton />
-                </div>
-              </div>
-
-              {/* Divider */}
-              <div className="relative my-6">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-border/50"></div>
-                </div>
-                <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-card/50 px-3 text-muted-foreground">Or continue with</span>
-                </div>
-              </div>
-
               {/* Google login */}
               <Button 
                 onClick={handleGoogleLogin}
                 variant="outline" 
                 size="lg" 
-                className="w-full h-12 glass-card border-border/50 hover:bg-accent/50 hover:border-accent transition-all duration-300"
+                className="w-full h-12 glass-card border-white/20 bg-white/10 hover:bg-white/20 text-white hover:border-white/30 transition-all duration-300"
               >
                 <svg className="h-5 w-5 mr-3" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -101,17 +133,28 @@ export default function Login() {
                 </svg>
                 Continue with Google
               </Button>
+
+              {/* Wallet connection */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-sm font-medium text-white/70">
+                  <Wallet className="h-4 w-4" />
+                  <span>Web3 Authentication</span>
+                </div>
+                <div className="flex justify-center [&>div]:w-full [&_button]:w-full [&_button]:h-12 [&_button]:border [&_button]:border-white/20 [&_button]:bg-white/10 [&_button]:text-white">
+                  <ConnectButton />
+                </div>
+              </div>
             </div>
 
             {/* Privacy notice */}
             <div className="text-center pt-4">
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-white/60">
                 By signing in, you agree to our{" "}
-                <a href="#" className="underline hover:text-foreground transition-colors">
+                <a href="#" className="underline hover:text-white/80 transition-colors">
                   Terms of Service
                 </a>{" "}
                 and{" "}
-                <a href="#" className="underline hover:text-foreground transition-colors">
+                <a href="#" className="underline hover:text-white/80 transition-colors">
                   Privacy Policy
                 </a>
               </p>
@@ -121,38 +164,38 @@ export default function Login() {
 
         {/* Features preview */}
         <div className="mt-8 text-center space-y-6 animate-fade-in">
-          <h3 className="font-semibold text-foreground/90">Why choose TripIt SafeGuard?</h3>
+          <h3 className="font-semibold text-white/90">Why choose TripIt SafeGuard?</h3>
           <div className="grid grid-cols-1 gap-4">
-            <div className="glass-card bg-card/20 border-border/30 p-4 rounded-xl">
+            <div className="glass-card bg-white/5 border-white/20 p-4 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-success/10 rounded-lg">
-                  <Shield className="h-5 w-5 text-success" />
+                <div className="p-2 bg-green-500/20 rounded-lg border border-green-500/30">
+                  <Shield className="h-5 w-5 text-green-400" />
                 </div>
                 <div className="text-left">
-                  <p className="font-medium text-sm">Blockchain Security</p>
-                  <p className="text-xs text-muted-foreground">Decentralized identity verification</p>
+                  <p className="font-medium text-sm text-white">Blockchain Security</p>
+                  <p className="text-xs text-white/60">Decentralized identity verification</p>
                 </div>
               </div>
             </div>
-            <div className="glass-card bg-card/20 border-border/30 p-4 rounded-xl">
+            <div className="glass-card bg-white/5 border-white/20 p-4 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-primary/10 rounded-lg">
-                  <Globe className="h-5 w-5 text-primary" />
+                <div className="p-2 bg-blue-500/20 rounded-lg border border-blue-500/30">
+                  <Globe className="h-5 w-5 text-blue-400" />
                 </div>
                 <div className="text-left">
-                  <p className="font-medium text-sm">AI-Powered Safety</p>
-                  <p className="text-xs text-muted-foreground">Real-time travel assistance</p>
+                  <p className="font-medium text-sm text-white">AI-Powered Safety</p>
+                  <p className="text-xs text-white/60">Real-time travel assistance</p>
                 </div>
               </div>
             </div>
-            <div className="glass-card bg-card/20 border-border/30 p-4 rounded-xl">
+            <div className="glass-card bg-white/5 border-white/20 p-4 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-warning/10 rounded-lg">
-                  <CheckCircle className="h-5 w-5 text-warning" />
+                <div className="p-2 bg-yellow-500/20 rounded-lg border border-yellow-500/30">
+                  <CheckCircle className="h-5 w-5 text-yellow-400" />
                 </div>
                 <div className="text-left">
-                  <p className="font-medium text-sm">Emergency Network</p>
-                  <p className="text-xs text-muted-foreground">24/7 support when you need it</p>
+                  <p className="font-medium text-sm text-white">Emergency Network</p>
+                  <p className="text-xs text-white/60">24/7 support when you need it</p>
                 </div>
               </div>
             </div>
@@ -161,7 +204,7 @@ export default function Login() {
 
         {/* Language selector */}
         <div className="mt-8 text-center">
-          <Button variant="ghost" size="sm" className="text-muted-foreground hover:bg-accent/50 transition-colors">
+          <Button variant="ghost" size="sm" className="text-white/60 hover:bg-white/10 hover:text-white/80 transition-colors border border-white/20">
             <Globe className="h-4 w-4 mr-2" />
             English (US)
           </Button>
